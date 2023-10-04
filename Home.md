@@ -1,67 +1,45 @@
-# Visualização do Sistema Solar
+# Sistema Solar 3D com OpenGL e Pygame
 
-Esta documentação fornece uma visão geral de um script em Python que utiliza a biblioteca OpenGL para criar uma visualização 3D do sistema solar. O script demonstra o uso de shaders, texturas e transformações 3D para renderizar corpos celestes e suas órbitas.
+## Introdução
 
-## Pré-requisitos
-Certifique-se de ter as seguintes bibliotecas instaladas:
-- **glfw**: Uma biblioteca multiplataforma para criar janelas com contextos OpenGL e receber entrada e eventos.
-- **OpenGL**: Uma API gráfica e de computação multiplataforma.
-- **Pillow (PIL)**: Uma biblioteca Python de manipulação de imagens que adiciona capacidades de processamento de imagem ao seu interpretador Python.
+Este sistema solar 3D é uma aplicação gráfica interativa criada com OpenGL e Pygame. Ele representa o sistema solar com o Sol e seus planetas, cada um orbitando em torno do Sol. A aplicação permite a rotação da visão e o zoom para explorar o sistema solar de diferentes ângulos.
 
-## Instalação
-Você pode instalar as bibliotecas necessárias usando `pip`:
-```bash
-pip install glfw PyOpenGL Pillow
-```
+## Requisitos
 
-## Visão Geral do Código
-### Importação de Bibliotecas
-```python
-import glfw
-import glm
-from OpenGL.GL import *
-import ctypes
-import numpy as np
-from OpenGL.GL.shaders import compileProgram, compileShader
-from PIL import Image
-```
+Para executar esta aplicação, você precisa ter os seguintes requisitos instalados em seu sistema:
 
-### Código dos Shaders
-O script define o código do vertex shader e do fragment shader para renderizar os objetos 3D.
+- **Python**: A aplicação é escrita em Python.
+- **Pygame**: Uma biblioteca para criar jogos e aplicações multimídia em Python.
+- **OpenGL**: Uma API gráfica 3D de código aberto.
 
-### Inicialização
-```python
-if not glfw.init():
-    raise Exception("Erro")
+## Inicialização
 
-janela = glfw.create_window(800, 600, "Sistema Solar", None, None)
-glfw.make_context_current(janela)
-```
+Para iniciar a aplicação, execute o arquivo `solar_system.py`. Isso abrirá uma janela que representa o sistema solar em 3D.
 
-### Criação de Corpos Celestes e Texturas
-O script define os vértices e faces para diferentes corpos celestes (por exemplo, Sol, Mercúrio, Vênus) e carrega imagens de textura correspondentes.
+## Controles
 
-### Configuração do OpenGL
-```python
-glEnable(GL_DEPTH_TEST)
-glEnable(GL_BLEND)
-glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA)
-```
+- **Setas do Teclado**: Rotacionam a visão do sistema solar.
+- **Roda do Mouse para Cima/Para Baixo**: Amplia/Reduz a visão do sistema solar.
+- **Botão Esquerdo do Mouse + Movimento**: Rotaciona a visão do sistema solar.
 
-### Loop Principal de Renderização
-O script entra em um loop onde ele renderiza continuamente os objetos do sistema solar. Ele manipula a visualização da câmera, aplica transformações e vincula texturas aos corpos celestes.
+## Estrutura do Código
 
-### Entrada do Usuário
-O script permite que o usuário feche a janela pressionando a tecla 'X'.
+- **`main()`:** Função principal que inicia o Pygame, cria a janela e gerencia a lógica do sistema solar.
+- **`start_window()`:** Inicializa a janela com as configurações padrão e define as projeções de perspectiva.
+- **`OrbRotation` e `OrbPosition`:** Classes que controlam a rotação e a posição dos planetas.
+- **`Orb`:** Classe que representa um planeta com suas propriedades de rotação, posição, escala e textura.
+- **`SolarSystem`:** Classe que representa o sistema solar com o Sol e os planetas.
+- **`texture.read(filename)`:** Função que lê um arquivo de imagem e converte-o em um formato compatível com OpenGL para texturização.
 
-## Como Executar
-1. Certifique-se de ter as bibliotecas necessárias instaladas.
-2. Salve o código fornecido em um arquivo Python (por exemplo, `sistema_solar.py`).
-3. Coloque as imagens de textura (por exemplo, `sol.jpg`, `Mercurio.jpg`, etc.) no mesmo diretório do arquivo Python.
-4. Execute o script usando um interpretador Python.
-5. A janela será aberta, exibindo a visualização 3D do sistema solar.
-6. Pressione 'X' para fechar a janela.
+## Texturas
 
-**Nota**: Certifique-se de que os arquivos de imagens de textura estejam presentes no mesmo diretório do script Python e tenham os nomes de arquivo corretos referenciados no script (por exemplo, `sol.jpg`, `Mercurio.jpg`, etc.).
+Cada planeta é texturizado com uma imagem correspondente. As texturas estão localizadas na pasta `assets` e são carregadas dinamicamente durante a execução.
 
-Sinta-se à vontade para modificar o script e as texturas para aprimorar ou personalizar a visualização do sistema solar de acordo com suas preferências.
+## Conclusão
+
+Este projeto oferece uma visualização interativa e educativa do sistema solar em 3D. É uma demonstração de como o Pygame e o OpenGL podem ser combinados para criar ambientes gráficos interativos.
+
+Para mais informações sobre Pygame e OpenGL, consulte a documentação oficial:
+
+- [Pygame Documentation](https://www.pygame.org/docs/)
+- [OpenGL Documentation](https://www.opengl.org/documentation/)
