@@ -14,7 +14,7 @@ Para executar esta aplicação, você precisa ter os seguintes requisitos instal
 
 ## Inicialização
 
-Para iniciar a aplicação, execute o arquivo `solar_system.py`. Isso abrirá uma janela que representa o sistema solar em 3D.
+Para iniciar a aplicação, execute o arquivo `main.py`. Isso abrirá uma janela que representa o sistema solar em 3D.
 
 ## Controles
 
