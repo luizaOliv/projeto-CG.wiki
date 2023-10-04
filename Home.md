@@ -22,15 +22,6 @@ Para iniciar a aplicação, execute o arquivo `solar_system.py`. Isso abrirá um
 - **Roda do Mouse para Cima/Para Baixo**: Amplia/Reduz a visão do sistema solar.
 - **Botão Esquerdo do Mouse + Movimento**: Rotaciona a visão do sistema solar.
 
-## Estrutura do Código
-
-- **`main()`:** Função principal que inicia o Pygame, cria a janela e gerencia a lógica do sistema solar.
-- **`start_window()`:** Inicializa a janela com as configurações padrão e define as projeções de perspectiva.
-- **`OrbRotation` e `OrbPosition`:** Classes que controlam a rotação e a posição dos planetas.
-- **`Orb`:** Classe que representa um planeta com suas propriedades de rotação, posição, escala e textura.
-- **`SolarSystem`:** Classe que representa o sistema solar com o Sol e os planetas.
-- **`texture.read(filename)`:** Função que lê um arquivo de imagem e converte-o em um formato compatível com OpenGL para texturização.
-
 ## Texturas
 
 Cada planeta é texturizado com uma imagem correspondente. As texturas estão localizadas na pasta `assets` e são carregadas dinamicamente durante a execução.
